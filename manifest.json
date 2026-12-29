@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Pocket Pals – Cute Browser Pets",
+  "version": "1.8.2",
+  "description": "Replaces New Tab with a living pixel meadow, clock and default search. Your pet also follows you on regular websites.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "search"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "20": "icon20.png",
+    "24": "icon24.png",
+    "32": "icon32.png",
+    "40": "icon40.png",
+    "48": "icon48.png",
+    "64": "icon64.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Show or hide Pocket Pals",
+    "default_icon": {
+      "16": "icon16.png",
+      "20": "icon20.png",
+      "24": "icon24.png",
+      "32": "icon32.png",
+      "40": "icon40.png",
+      "48": "icon48.png",
+      "64": "icon64.png"
+    }
+  },
+  "background": {
+    "service_worker": "toolbar.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "pals.js",
+        "pet.js"
+      ]
+    }
+  ],
+  "optional_permissions": [
+    "tabs"
+  ],
+  "options_page": "access.html",
+  "minimum_chrome_version": "120",
+  "short_name": "Pocket Pals",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  }
+}
